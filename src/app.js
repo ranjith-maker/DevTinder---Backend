@@ -1,6 +1,8 @@
 
 import express from 'express'
 import connectDB from './config/DB.js';
+import dotenv from "dotenv";
+dotenv.config();
 import dns from 'dns'
 import cors from 'cors'
 import cookieParser from 'cookie-parser';
@@ -36,12 +38,12 @@ dns.setServers([
 ])
 
 
-
+const PORT = process.env.PORT
 connectDB()
 .then(()=>{
   console.log('Database is Successfully connected')
-  app.listen(3000,()=>{
-    console.log('Port is connected on 3000')
+  app.listen(PORT,()=>{
+    console.log('Port is connected on', PORT)
     
   })      
 })
