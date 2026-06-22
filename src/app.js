@@ -17,7 +17,7 @@ app.use(express.json())
 app.use(cookieParser())
 
 app.use(cors({
-origin : 'https://dev-tinder-frontend-pi-two.vercel.app/',
+origin : 'https://dev-tinder-frontend-pi-two.vercel.app',
 credentials : true
 
 }))
