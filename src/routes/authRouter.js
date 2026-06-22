@@ -78,7 +78,13 @@ const checkPass = await user.verifyPass(password)
 
 const token = await user.getJWT()
 
-  res.cookie('token', token , {httpOnly : true } )
+  res.cookie('token', token , {
+   
+    httpOnly: true,
+    secure: true,
+    sameSite: "none" 
+
+  } )
 
   // user.password = undefined
 
